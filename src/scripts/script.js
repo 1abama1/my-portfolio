@@ -1,4 +1,3 @@
-// Theme toggle and scroll-to-top logic
 (function() {
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
