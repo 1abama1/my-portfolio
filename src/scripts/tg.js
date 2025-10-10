@@ -1,7 +1,7 @@
 class TelegramBot {
     constructor() {
-        this.botToken = '8130539225:AAGsPbXYzcbdiq6mtsO-lwqlvWZyOGC38NU'; // Add your bot token here
-        this.chatId = '1019797376'; // Add your chat ID here
+        this.botToken = '8130539225:AAGsPbXYzcbdiq6mtsO-lwqlvWZyOGC38NU';
+        this.chatId = '1019797376'; 
         this.webhookUrl = `https://api.telegram.org/bot${this.botToken}/sendMessage`;
         this.init();
     }
@@ -68,36 +68,16 @@ class TelegramBot {
     }
 
     setupFormValidation() {
-        // Phone number validation
         const phoneInput = document.querySelector('#phone');
         if (phoneInput) {
             phoneInput.addEventListener('input', (e) => {
                 let value = e.target.value.replace(/\D/g, '');
-                
-                // Remove existing +996 prefix if present
-                if (value.startsWith('996')) {
-                    value = value.slice(3);
-                }
-                
-                if (value.length > 0) {
-                    // Format phone number for Kyrgyzstan
-                    if (value.length <= 3) {
-                        value = `+996 ${value}`;
-                    } else if (value.length <= 6) {
-                        value = `+996 ${value.slice(0, 3)} ${value.slice(3)}`;
-                    } else if (value.length <= 9) {
-                        value = `+996 ${value.slice(0, 3)} ${value.slice(3, 6)} ${value.slice(6)}`;
-                    } else {
-                        value = `+996 ${value.slice(0, 3)} ${value.slice(3, 6)} ${value.slice(6, 9)} ${value.slice(9)}`;
-                    }
-                }
                 e.target.value = value;
             });
         }
     }
 
     setupModalTriggers() {
-        // Wire up existing buttons and modal events
         this.setupOpenButtons();
         this.setupModalEvents();
     }
@@ -121,12 +101,10 @@ class TelegramBot {
         const closeBtn = document.querySelector('#closeContactModal');
 
         if (modal && closeBtn) {
-            // Close on close button click
             closeBtn.addEventListener('click', () => {
                 this.closeModal();
             });
 
-            // Close on Escape key
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && modal.classList.contains('active')) {
                     this.closeModal();
@@ -138,13 +116,10 @@ class TelegramBot {
     openModal() {
         const modal = document.querySelector('.contact-modal');
         if (modal) {
-            // Add scroll lock to body
             document.body.classList.add('modal-open');
             
-            // Show modal immediately
             modal.classList.add('active');
             
-            // Focus on first input after a short delay
             setTimeout(() => {
                 const firstInput = modal.querySelector('input[name="name"]');
                 if (firstInput) {
@@ -157,13 +132,10 @@ class TelegramBot {
     closeModal() {
         const modal = document.querySelector('.contact-modal');
         if (modal) {
-            // Remove scroll lock from body
             document.body.classList.remove('modal-open');
             
-            // Hide modal
             modal.classList.remove('active');
             
-            // Reset form
             const form = modal.querySelector('.contact-form');
             if (form) {
                 form.reset();
@@ -175,13 +147,11 @@ class TelegramBot {
         const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
 
-        // Validate required fields
         if (!data.name || !data.phone) {
             this.showNotification('Пожалуйста, заполните обязательные поля', 'warning');
             return;
         }
 
-        // Show loading state
         const submitBtn = form.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
@@ -196,7 +166,6 @@ class TelegramBot {
             console.error('Error sending message:', error);
             this.showNotification('Ошибка при отправке сообщения. Попробуйте еще раз.', 'warning');
         } finally {
-            // Restore button state
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
         }
@@ -204,7 +173,6 @@ class TelegramBot {
 
     async sendToTelegram(data) {
         if (!this.botToken || !this.chatId) {
-            // If bot token is not configured, show development message
             console.log('Telegram bot not configured. Message data:', data);
             this.showNotification('Сообщение отправлено (тестовый режим)', 'success');
             return;
@@ -271,7 +239,6 @@ ${data.message ? `💬 <b>Сообщение:</b>\n${this.escapeHtml(data.messag
         if (window.pcBuilder && window.pcBuilder.showNotification) {
             window.pcBuilder.showNotification(message, type);
         } else {
-            // Fallback notification
             const notification = document.createElement('div');
             notification.className = `notification notification-${type}`;
             notification.innerHTML = `
@@ -292,7 +259,6 @@ ${data.message ? `💬 <b>Сообщение:</b>\n${this.escapeHtml(data.messag
         }
     }
 
-    // Method to configure bot (call this after creating bot)
     configureBot(botToken, chatId) {
         this.botToken = botToken;
         this.chatId = chatId;
@@ -300,7 +266,6 @@ ${data.message ? `💬 <b>Сообщение:</b>\n${this.escapeHtml(data.messag
     }
 }
 
-// Initialize Telegram Bot when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     window.telegramBot = new TelegramBot();
 });
