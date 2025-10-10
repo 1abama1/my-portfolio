@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Портфолио</title>
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="./src/styles/style.css" />
     <link rel="icon" href="./src/images/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -15,6 +25,9 @@
             <a href="#about" class="nav__link">Обо мне</a>
             <a href="#portfolio" class="nav__link">Портфолио</a>
             <a href="#contacts" class="nav__link">Контакты</a>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
         </nav>
     </header>
 
@@ -119,6 +132,9 @@
     <footer class="footer">
         © 2025 Шахмухамад Именов - сделанно с любовью к себе
     </footer>
+    <button id="scrollTopBtn" aria-label="Scroll to top" title="Наверх">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script src="src/scripts/script.js"></script>
     <script src="src/scripts/tg.js"></script>
